@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: #f1f4f3;
+  --color-surface: #ffffff;
+  --color-ink: #16302e;
+  --color-ink-muted: #5b6e6a;
+  --color-moss: #3e6b52;
+  --color-moss-soft: #e4ede7;
+  --color-ochre: #c97a2e;
+  --color-ochre-soft: #f5e6d6;
+  --color-line: #d8ded9;
+  --shadow-card: 0 1px 2px rgba(22, 48, 46, 0.04), 0 4px 16px rgba(22, 48, 46, 0.06);
+  --shadow-header: 0 1px 0 rgba(22, 48, 46, 0.04);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body, "Inter"), "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(216, 222, 217, 0.85);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-moss-soft);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgba(22, 48, 46, 0.18);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgba(22, 48, 46, 0.18);
+  cursor: pointer;
+}
+
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 2px;
 }
